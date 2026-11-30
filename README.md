@@ -70,10 +70,10 @@ uv run python audit_data.py --data-dir data --output reports/data_audit.md
 
 ## 4. Hyperparameter Search, Ablation & Robustness Checks (Part C)
 
-Run the 48-trial Optuna TPE search (**2 repeats × 3 folds = 6 folds** `StratifiedGroupKFold` on `data/train.csv` only, `seed=42`; note `hpo/trials.csv` preserves the original 48-trial HPO log run with stride-5 grouping, while `hpo_search.py`, `ablation_study.py`, `train.py`, and `validate_robustness.py` now use exhaustive 77-offset 25-bp sequence clustering):
+Run the 48-trial Optuna TPE search (**2 repeats × 3 folds = 6 folds** `StratifiedGroupKFold` on `data/train.csv` only, `seed=42`). To preserve the original stride-5 `hpo/trials.csv` log associated with our selected ensemble trials (#15, #11, #14, #16), the reproduction command writes exhaustive 77-offset HPO results to a separate CSV:
 
 ```bash
-uv run python hpo_search.py --train data/train.csv --val data/validation.csv --trials-out hpo/trials.csv --n-trials 48 --seed 42
+uv run python hpo_search.py --train data/train.csv --val data/validation.csv --trials-out hpo/trials_77offset.csv --n-trials 48 --seed 42
 ```
 
 Run the quantitative feature-group ablation study and independent LOGO / learning-curve verification:

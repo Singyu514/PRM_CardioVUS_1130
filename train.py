@@ -13,8 +13,9 @@ Protocol (zero data leakage):
    nDCG@50, AP with 95% bootstrap CIs, Recall@50, ROC-AUC, and per-gene diagnostics).
 3. After all features, hyperparameters, and fixed equal weights (0.25 each) are locked, refits
    the identical `Ens4` architecture on `data/train.csv + data/validation.csv` (633 variants,
-   justified by a +0.0028 grouped learning-curve gain across 9/12 folds) unless `--no-refit-train-val`
-   is specified, and saves the compressed offline artifact to `models/model.joblib`.
+   justified by a +0.0023 exhaustive 77-offset grouped learning-curve gain across 9/12 folds;
+   see `reports/robustness_checks.json`) unless `--no-refit-train-val` is specified, and saves
+   the compressed offline artifact to `models/model.joblib`.
 """
 
 from __future__ import annotations
