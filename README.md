@@ -1,8 +1,8 @@
 # Team submission — CardioVUS Challenge
 
-Team name: REPLACE_ME  
-Student 1: REPLACE_ME  
-Student 2: REPLACE_ME
+Team name: SarcoLinMax  
+Student 1: Sing-Yu Lin  
+Student 2: Maxime Brière
 
 ## Get the datasets
 Download **Link for data** (data-only ZIP) in course Moodle. Extract the `data/` folder **here**, next to `train.py` and `predict.py`. Confirm that `data/train.csv`, `data/validation.csv`, `data/vus.csv`, and `data/smoke.csv` exist. Reference DNA sequences and gnomAD frequencies are already included; do not download external FASTA/ClinVar/VEP/gnomAD data. Read `data/DATA_DICTIONARY.md`.
