@@ -77,9 +77,16 @@ uv run python ablation_study.py --train data/train.csv --val data/validation.csv
 
 ---
 
-## 5. Train
+## 5. Train & Baseline Reference Configuration
 
-Trains and evaluates both the Baseline Logistic Regression and the final locked 4-family ensemble (`Ens4`: equal-weight average of Optuna-tuned Logistic Regression L2, ExtraTrees, shallow XGBoost, and gene-agnostic LightGBM) strictly on `data/train.csv -> data/validation.csv` (reporting unbiased validation metrics + 95% bootstrap CIs), then refits the locked architecture on `data/train.csv + data/validation.csv` (633 variants, justified by a +0.0028 grouped learning-curve gain across 9/12 folds) and saves `models/model.joblib`:
+### Baseline Reference (Preserved in `train.py` & `reports/validation_metrics.json`)
+- **Model:** Regularized Logistic Regression (`LogisticRegression(C=1.0, solver="lbfgs", max_iter=2000, random_state=42)`).
+- **Feature extraction mode:** `CardioVUSFeatureExtractor(mode="baseline")` (19 features: `gene`, `ref`, `alt`, `protein_position` + missingness indicator, all 4 gnomAD AF columns with explicit `*_is_missing`, `*_is_zero`, and `log10(af + 1e-7)`, overall `seq_gc_content`, and `is_transition`).
+- **Preprocessing pipeline:** `OneHotEncoder(handle_unknown="ignore")` for categoricals; fold-specific `SimpleImputer(strategy="median")` + `StandardScaler()` for numeric features (fit strictly on training data).
+- **Held-out validation reference (`train.csv` → `validation.csv`):** `S = 0.8976` (95% CI `[0.8103, 0.9525]`), `nDCG@50 = 0.8961`, `AP = 0.8997` (95% CI `[0.8343, 0.9501]`).
+
+### Final Model Training (`models/model.joblib`)
+Trains and evaluates both the preserved Baseline Logistic Regression and the final locked 4-family ensemble (`Ens4`, `CardioVUSFeatureExtractor(mode="engineered")`: equal-weight average of Optuna-tuned Logistic Regression L2, ExtraTrees, shallow XGBoost, and gene-agnostic LightGBM) strictly on `data/train.csv` → `data/validation.csv` (reporting unbiased validation metrics + 95% bootstrap CIs), then refits the locked architecture on `data/train.csv + data/validation.csv` (633 variants, justified by a +0.0028 grouped learning-curve gain across 9/12 folds) and saves `models/model.joblib`:
 
 ```bash
 uv run python train.py --output models/model.joblib --metrics-out reports/validation_metrics.json
