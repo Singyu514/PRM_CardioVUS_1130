@@ -178,7 +178,7 @@ def main() -> None:
     parser.add_argument(
         "--no-refit-train-val",
         action="store_true",
-        help="Export model fit strictly on train.csv (default: refit locked architecture on train+val after unbiased validation).",
+        help="Export model fit strictly on train.csv (default: refit locked architecture on train+val after train-only validation).",
     )
     args = parser.parse_args()
 
