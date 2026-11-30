@@ -7,10 +7,10 @@ Protocol (zero data leakage):
    - LogisticRegression (Optuna Trial #15: L2, C=0.0235, class_weight="balanced", +gene)
    - ExtraTreesClassifier (Optuna Trial #11: n=350, max_depth=9, min_samples_leaf=4, max_features=0.5, +gene)
    - XGBClassifier (Optuna Trial #14: n=350, lr=0.0439, max_depth=2, native NaN, +gene)
-   - LGBMClassifier (Optuna Trial #16: n=400, lr=0.0104, num_leaves=7, native NaN, gene-agnostic)
-   Strictly fit on `data/train.csv` -> evaluated on Repeated 3-fold StratifiedGroupKFold CV and
-   held-out `data/validation.csv` (reporting S, nDCG@50, AP with 95% bootstrap CIs, Recall@50,
-   ROC-AUC, and per-gene diagnostics).
+   - LGBMClassifier (Optuna Trial #16: n=400, lr=0.0104, num_leaves=7, native NaN, without explicit gene one-hot)
+   Strictly fit on `data/train.csv` -> evaluated on Repeated 3-fold StratifiedGroupKFold CV
+   (exhaustive 77-offset 25-bp sequence clustering) and held-out `data/validation.csv` (reporting S,
+   nDCG@50, AP with 95% bootstrap CIs, Recall@50, ROC-AUC, and per-gene diagnostics).
 3. After all features, hyperparameters, and fixed equal weights (0.25 each) are locked, refits
    the identical `Ens4` architecture on `data/train.csv + data/validation.csv` (633 variants,
    justified by a +0.0028 grouped learning-curve gain across 9/12 folds) unless `--no-refit-train-val`

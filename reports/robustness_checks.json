@@ -1,0 +1,76 @@
+{
+  "seed": 42,
+  "grouping": "exhaustive_77_offsets_25bp_same_gene",
+  "train_n_clusters": 61,
+  "full_train_val_n_clusters": 84,
+  "corrected_train_rep3fold_cv": {
+    "n_folds": 9,
+    "score_mean": 0.993857,
+    "score_std": 0.00521,
+    "ndcg50_mean": 0.996898,
+    "ap_mean": 0.989295
+  },
+  "logo_cv_train_478": {
+    "ens4": {
+      "score": 0.9767001966523737,
+      "ndcg50": 1.0,
+      "ap": 0.9417504916309343,
+      "recall50": 0.2777777777777778,
+      "precision50": 1.0,
+      "roc_auc": 0.9675428784489186
+    },
+    "components": {
+      "logreg_t15": {
+        "score": 0.9885284575063469,
+        "ndcg50": 1.0,
+        "ap": 0.9713211437658673,
+        "recall50": 0.2777777777777778,
+        "precision50": 1.0,
+        "roc_auc": 0.9814131245339299
+      },
+      "extratrees_t11": {
+        "score": 0.9631412047925287,
+        "ndcg50": 1.0,
+        "ap": 0.9078530119813218,
+        "recall50": 0.2777777777777778,
+        "precision50": 1.0,
+        "roc_auc": 0.946793437733035
+      },
+      "xgboost_t14": {
+        "score": 0.9633993692488673,
+        "ndcg50": 1.0,
+        "ap": 0.9084984231221682,
+        "recall50": 0.2777777777777778,
+        "precision50": 1.0,
+        "roc_auc": 0.9402125279642058
+      },
+      "lightgbm_t16_nogene": {
+        "score": 0.9639607141008966,
+        "ndcg50": 1.0,
+        "ap": 0.9099017852522414,
+        "recall50": 0.2777777777777778,
+        "precision50": 1.0,
+        "roc_auc": 0.949310216256525
+      }
+    }
+  },
+  "learning_curve_12fold_train_val_633": {
+    "n_folds": 12,
+    "size_75pct_score_mean": 0.987899,
+    "size_75pct_score_std": 0.009786,
+    "size_75pct_ndcg50_mean": 0.988384,
+    "size_75pct_ap_mean": 0.987172,
+    "size_100pct_score_mean": 0.990195,
+    "size_100pct_score_std": 0.007468,
+    "size_100pct_ndcg50_mean": 0.990656,
+    "size_100pct_ap_mean": 0.989505,
+    "delta_S": 0.002296,
+    "delta_ndcg50": 0.002272,
+    "delta_ap": 0.002333,
+    "wins_ties_losses_100_vs_75": [
+      9,
+      0,
+      3
+    ]
+  }
+}

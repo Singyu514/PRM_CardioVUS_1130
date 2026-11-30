@@ -1,11 +1,23 @@
 """Feature-group ablation study for CardioVUS (Part C).
 
 Quantitatively tests whether each engineered biological feature block—specifically
-splice-site PWM features, coding-strand ORF/biochemistry features, gnomAD summary
-features, and gene categorical encoding—actually improves performance on:
-  - Repeated 3-fold StratifiedGroupKFold CV (train only, ~159/fold)
+heuristic splice-site PWM features, heuristic coding-strand ORF/biochemistry features,
+gnomAD summary features, protein position features, and explicit gene one-hot encoding—
+improves performance on:
+  - Repeated 3-fold StratifiedGroupKFold CV (train only, exhaustive 77-offset 25-bp grouping, ~159/fold)
   - Held-out validation.csv (overall S, nDCG@50, AP, Recall@50)
   - MYBPC3 validation AP & ROC-AUC (the baseline's primary bottleneck).
+
+Caveats documented for scientific transparency:
+  1. Composite interaction features (`lof_signal`, `lof_gene_x_lof_signal`, `rare_x_lof`,
+     `pure_syn_no_splice`) overlap across the Splice and ORF blocks, so those two ablations
+     are not strictly disjoint.
+  2. In `features.py`, ORF features are zero-masked when `protein_position` is missing (`NA`),
+     so dropping explicit `protein_position` columns still indirectly retains presence/absence
+     of `protein_position` through the ORF features.
+  3. Dropping explicit `gene` one-hot encoding removes only the categorical `gene` indicator;
+     gene-informed biological priors (strand, protein length, MYBPC3 LoF flag, MYH7 motor
+     domain) remain active.
 """
 
 from __future__ import annotations
@@ -179,8 +191,8 @@ def main() -> None:
         ("3. Full minus Splice PWM & splice-LoF", _select_columns_drop(X_tr_full, splice_cols), _select_columns_drop(X_va_full, splice_cols), ["gene"]),
         ("4. Full minus ORF & AA biochemistry", _select_columns_drop(X_tr_full, orf_cols), _select_columns_drop(X_va_full, orf_cols), ["gene"]),
         ("5. Full minus ALL gnomAD AF features", _select_columns_drop(X_tr_full, gnomad_all_cols), _select_columns_drop(X_va_full, gnomad_all_cols), ["gene"]),
-        ("6. Full minus protein_position features", _select_columns_drop(X_tr_full, prot_cols), _select_columns_drop(X_va_full, prot_cols), ["gene"]),
-        ("7. Full minus gene one-hot (gene-agnostic)", _select_columns_drop(X_tr_full, {"gene"}), _select_columns_drop(X_va_full, {"gene"}), []),
+        ("6. Full minus explicit protein_position cols", _select_columns_drop(X_tr_full, prot_cols), _select_columns_drop(X_va_full, prot_cols), ["gene"]),
+        ("7. Full minus explicit gene one-hot", _select_columns_drop(X_tr_full, {"gene"}), _select_columns_drop(X_va_full, {"gene"}), []),
     ]
 
     rows = []

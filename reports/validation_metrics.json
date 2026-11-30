@@ -57,10 +57,10 @@
     }
   },
   "train_cv_metrics": {
-    "cv_score_mean": 0.9934427759804014,
-    "cv_score_std": 0.0098306990052751,
-    "cv_ndcg50_mean": 0.9953624583586387,
-    "cv_ap_mean": 0.990563252413046
+    "cv_score_mean": 0.9938567503514117,
+    "cv_score_std": 0.0052103754128841745,
+    "cv_ndcg50_mean": 0.9968978627927635,
+    "cv_ap_mean": 0.9892950816893842
   },
   "ens4_val_metrics": {
     "score": 0.9842871547364218,
@@ -85,10 +85,10 @@
     ]
   },
   "full_cv_metrics": {
-    "cv_score_mean": 0.994018177852587,
-    "cv_score_std": 0.006570825614310523,
-    "cv_ndcg50_mean": 0.9953717260688645,
-    "cv_ap_mean": 0.9919878555281706
+    "cv_score_mean": 0.990195469585149,
+    "cv_score_std": 0.007467639292881697,
+    "cv_ndcg50_mean": 0.9906559611406576,
+    "cv_ap_mean": 0.9895047322518861
   },
   "gene_diagnostics": [
     {

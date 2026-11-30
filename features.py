@@ -2,19 +2,31 @@
 
 Supports two modes:
 - `mode="baseline"`: minimal annotations + explicit missingness indicators + basic GC/transition.
-- `mode="engineered"`: biologically grounded features derived strictly from the supplied
-  columns (no external downloads, no allele lookups, 100% offline and deterministic):
-    1. Explicit gnomAD missingness, exact-zero indicators, log10 transforms, cross-source
-       aggregates, and HCM rarity thresholds (never equating missing AF with 0).
-    2. Coding-strand orientation of the 101-bp reference sequence using standard GRCh38
-       transcription strands of the 8 HCM sarcomeric genes, unifying splice & codon motifs.
-    3. Human 5' donor (MAG|GTRAGT) and 3' acceptor (Y_n NCAG|G) splice-site PWM scoring
-       for REF vs ALT (loss, gain, and canonical GT/AG disruption).
-    4. Local probabilistic Open Reading Frame (ORF) inference from stop-free codon spans
-       and human GC3-GC2 coding periodicity -> inferred probabilities of synonymous,
-       missense, and nonsense (stop-gain) effects, plus expected Grantham physicochemical
-       distance, BLOSUM62 score, charge/hydropathy shifts, and proline/glycine disruption.
-    5. Gene-normalized protein position and local sequence/CpG/GC-asymmetry features.
+- `mode="engineered"`: biologically grounded heuristic features derived strictly from the
+  supplied CSV columns plus fixed textbook genomic priors (zero external downloads, zero
+  variant/allele-specific lookups, 100% offline and deterministic — compliant with assignment
+  rules prohibiting external genomic downloads or allele-specific pathogenicity lookups):
+    1. Explicit gnomAD missingness (`NA` is neither zero nor confirmed absence in gnomAD),
+       exact-zero indicators, log10 transforms, cross-source aggregates, and ClinGen HCM
+       frequency thresholds (`1e-5`, `4e-5` BS1, `1e-4`). Note: `af_absent_or_ultra_rare`
+       is a composite indicator for missing (`NA`) OR observed AF <= 5e-6, paired with
+       separate explicit `*_is_missing` and `*_is_zero` flags.
+    2. Coding-strand orientation of the 101-bp reference sequence using fixed GRCh38 MANE
+       transcriptional strands of the 8 HCM genes (minus: MYH7, MYBPC3, TNNT2, TNNI3,
+       ACTC1, MYL2, MYL3; plus: TPM1) and MANE canonical protein lengths, plus fixed gene
+       mechanism priors (MYBPC3 haploinsufficiency; MYH7 motor/converter residues 181-937).
+       Because these priors depend on `gene`, models omitting explicit `gene` one-hot encoding
+       still retain gene-informed biological features.
+    3. Heuristic human 5' donor (`MAG|GTRAGT`) and 3' acceptor (`Y_8NCAG|G`) splice-site
+       log-odds PWM scores (textbook human consensus matrices; Zhang 1998 / Shapiro-Senapathy)
+       for REF vs ALT (not confirmed functional splice annotations).
+    4. Heuristic local probabilistic Open Reading Frame (ORF) inference from exon-bounded
+       stop-free codon spans and human GC3-GC2 coding periodicity when `protein_position`
+       is reported (missing `protein_position` is treated as unreported/NA rather than
+       confirmed non-coding status) -> heuristic synonymous/missense/nonsense probabilities,
+       standard amino-acid substitution measures (Grantham 1974, BLOSUM62, Kyte-Doolittle),
+       and manually assigned severity penalties for inferred stop-gain (Grantham=200,
+       BLOSUM62=-5) and stop-loss (Grantham=150, BLOSUM62=-4).
 """
 
 from __future__ import annotations

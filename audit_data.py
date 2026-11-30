@@ -173,7 +173,8 @@ def run_audit(data_dir: Path) -> str:
     lines.append(
         "**Gene distribution shift:** `TNNI3` (30 train variants) and `ACTC1` (1 train variant) do not appear in "
         "`validation.csv`, while `MYL3` has 0/18 positive examples in `train.csv` and 1/18 in `validation.csv`. "
-        "This motivates gene-agnostic sequence/biochemical features plus Leave-One-Gene-Out (LOGO) verification.\n"
+        "This motivates transferable sequence/biochemical features, testing models without explicit gene categorical encoding, "
+        "and Leave-One-Gene-Out (LOGO) verification.\n"
     )
 
     # 4. Missing-value statistics for ALL columns

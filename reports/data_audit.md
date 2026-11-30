@@ -38,7 +38,7 @@ Across all 62 possible 40-bp substring offsets, **0/155** `validation.csv` varia
 | `TPM1` | 17 | 1 (0.059) | 37 | 4 (0.108) | 292 (7.0%) | 2 |
 | **Total** | **478** | **180 (0.377)** | **155** | **59 (0.381)** | **4185 (100%)** | **12** |
 
-**Gene distribution shift:** `TNNI3` (30 train variants) and `ACTC1` (1 train variant) do not appear in `validation.csv`, while `MYL3` has 0/18 positive examples in `train.csv` and 1/18 in `validation.csv`. This motivates gene-agnostic sequence/biochemical features plus Leave-One-Gene-Out (LOGO) verification.
+**Gene distribution shift:** `TNNI3` (30 train variants) and `ACTC1` (1 train variant) do not appear in `validation.csv`, while `MYL3` has 0/18 positive examples in `train.csv` and 1/18 in `validation.csv`. This motivates transferable sequence/biochemical features, testing models without explicit gene categorical encoding, and Leave-One-Gene-Out (LOGO) verification.
 
 ## 4. Missing-Value Statistics Across All Columns
 
